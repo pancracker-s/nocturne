@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  conclave:
+    build: ./backend
+    container_name: nocturne-conclave
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./nocturne.db
+      - SECRET_KEY=${SECRET_KEY:-shadow-garden-secret-key}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-byok-vault-encryption-key}
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: nocturne-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    container_name: nocturne-db
+    environment:
+      POSTGRES_USER: shadow
+      POSTGRES_PASSWORD: garden
+      POSTGRES_DB: nocturne
+    volumes:
+      - nocturne_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+volumes:
+  nocturne_db_data:
