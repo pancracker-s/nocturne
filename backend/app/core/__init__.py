@@ -1,0 +1,1 @@
+"""Shadow Garden core systems."""
