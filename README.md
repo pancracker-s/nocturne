@@ -58,6 +58,9 @@ nocturne/
 │       ├── settings.gradle              # Project settings
 │       ├── gradle.properties            # JVM settings
 │       ├── gradlew                      # Gradle wrapper
+│       ├── gradlew.bat                  # Gradle wrapper (Windows)
+│       └── gradle/wrapper/
+│           └── gradle-wrapper.properties
 │       └── app/
 │           ├── build.gradle             # App module build
 │           └── src/main/
@@ -109,13 +112,25 @@ Seat as many as you wish—one per model, or multiple seats for the same provide
 
 ### 4. Build the Mobile APK
 
+**Via GitHub Actions (recommended):**
 Push to `main`. GitHub Actions will:
 
 1. Compile the React Native app
-2. Sign it with a debug keystore
-3. Upload the APK as a workflow artifact
+2. Install Gradle and generate the wrapper
+3. Sign it with a debug keystore
+4. Upload the APK as a workflow artifact
 
 Download it from the **Actions** tab, install on your device, and the Conclave is in your pocket.
+
+**Locally:**
+```bash
+cd frontend/android
+gradle wrapper        # generates the wrapper jar (requires Gradle installed)
+chmod +x gradlew
+./gradlew assembleRelease
+```
+
+The APK will be at `frontend/android/app/build/outputs/apk/release/app-release.apk`.
 
 ---
 
