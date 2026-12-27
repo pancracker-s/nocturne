@@ -1,0 +1,3 @@
+rootProject.name = 'nocturne'
+include ':app'
+project(':app').projectDir = new File(settingsDir, 'app')
