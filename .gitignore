@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+downloads/
+flaked.
+*.egg/
+*.eggs/
+*.egg-info
+.dist
+develop-eggs
+.installed.cfg
+*.egg
+
+# Virtualenv
+venv/
+ENV/
+env/
+
+# Node
+node_modules/
+pm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Android
+*.apk
+*.aab
+/app/build/
+/captures/
+.externalNativeBuild
+.cxx
+local.properties
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
